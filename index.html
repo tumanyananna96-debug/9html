@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Քվեստ — 9-րդ դասարան</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Armenian & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Armenian', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a 60%, #020617);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbar for editors */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* Animations */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 28px rgba(99, 102, 241, 0.8); }
+        }
+        .btn-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        /* Print styles for certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-print-area, #certificate-print-area * {
+                visibility: visible;
+            }
+            #certificate-print-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white flex flex-col">
+
+    <!-- Top Navigation / Status Bar -->
+    <header class="w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 font-bold text-lg code-font">
+                    &lt;/&gt;
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">HTML Քվեստ</h1>
+                    <p class="text-xs text-slate-400">9-րդ դասարան • Ինտերակտիվ լաբորատորիա</p>
+                </div>
+            </div>
+
+            <!-- Player Info & Score Pill (Hidden on welcome screen) -->
+            <div id="hud-bar" class="hidden flex items-center gap-3 sm:gap-5">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
+                    <span class="text-indigo-400 text-sm">👤</span>
+                    <span id="hud-name" class="text-sm font-medium text-slate-200">Աշակերտ</span>
+                    <span class="text-slate-500">|</span>
+                    <span id="hud-class" class="text-xs text-slate-400">9-րդ դաս.</span>
+                </div>
+                <div class="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1.5 rounded-lg">
+                    <span class="text-amber-400 text-base">⭐</span>
+                    <span class="text-xs text-amber-200 uppercase font-semibold">Միավորներ:</span>
+                    <span id="hud-score" class="font-bold text-amber-400 text-base">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col justify-center">
+
+        <!-- ==================== SCREEN 1: WELCOME / REGISTRATION ==================== -->
+        <section id="welcome-screen" class="max-w-xl mx-auto w-full animate-fade-in">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold mb-4">
+                    <span>🚀</span> Ինֆորմատիկա • Վեբ տեխնոլոգիաներ
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-tight">
+                    Բարի գալուստ <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">HTML Քվեստ</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                    Անցի՛ր 5 գործնական փուլերը, գրիր իրական HTML կոդ, տես արդյունքը կենդանի նախադիտման պատուհանում և ստացիր քո անվանական <strong class="text-white">Հավաստագիրը</strong>։
+                </p>
+
+                <!-- Roadmap preview -->
+                <div class="grid grid-cols-5 gap-2 mb-7 text-center">
+                    <div class="bg-slate-800/70 p-2 rounded-xl border border-slate-700/70">
+                        <div class="text-lg mb-1">🏗️</div>
+                        <div class="text-[11px] font-medium text-slate-300">Կառուցվածք</div>
+                    </div>
+                    <div class="bg-slate-800/70 p-2 rounded-xl border border-slate-700/70">
+                        <div class="text-lg mb-1">🔤</div>
+                        <div class="text-[11px] font-medium text-slate-300">Վերնագրեր</div>
+                    </div>
+                    <div class="bg-slate-800/70 p-2 rounded-xl border border-slate-700/70">
+                        <div class="text-lg mb-1">📝</div>
+                        <div class="text-[11px] font-medium text-slate-300">Պարբերություն</div>
+                    </div>
+                    <div class="bg-slate-800/70 p-2 rounded-xl border border-slate-700/70">
+                        <div class="text-lg mb-1">🖼️</div>
+                        <div class="text-[11px] font-medium text-slate-300">Նկարներ</div>
+                    </div>
+                    <div class="bg-slate-800/70 p-2 rounded-xl border border-slate-700/70">
+                        <div class="text-lg mb-1">🔗</div>
+                        <div class="text-[11px] font-medium text-slate-300">Հղումներ</div>
+                    </div>
+                </div>
+
+                <form id="start-form" class="space-y-4">
+                    <div>
+                        <label for="student-name" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                            Աշակերտի Անուն Ազգանուն <span class="text-rose-400">*</span>
+                        </label>
+                        <input type="text" id="student-name" required placeholder="Օրինակ՝ Արամ Սարգսյան"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition">
+                    </div>
+
+                    <div>
+                        <label for="student-class" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                            Դասարան <span class="text-rose-400">*</span>
+                        </label>
+                        <input type="text" id="student-class" value="9-րդ դասարան" required placeholder="Օրինակ՝ 9-րդ դասարան (9Ա)"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition">
+                    </div>
+
+                    <div id="form-error" class="hidden text-rose-400 text-sm bg-rose-500/10 border border-rose-500/30 rounded-xl p-3">
+                        Խնդրում ենք լրացնել ձեր անուն-ազգանունը և դասարանը։
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-base shadow-lg shadow-indigo-600/30 btn-glow transition transform active:scale-[0.99] cursor-pointer mt-2">
+                        Սկսել խաղը 🚀
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: GAMEPLAY LEVELS ==================== -->
+        <section id="game-screen" class="hidden w-full animate-fade-in">
+            
+            <!-- Level Stepper -->
+            <div class="mb-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="stage-badge" class="text-xs font-bold uppercase tracking-wider text-indigo-400">Փուլ 1 / 5</span>
+                    <span id="stage-points-info" class="text-xs text-slate-400">Առավելագույն միավոր՝ +20</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 h-full rounded-full transition-all duration-500" style="width: 20%;"></div>
+                </div>
+                <!-- Step dots -->
+                <div class="grid grid-cols-5 gap-2 mt-3 text-center text-xs">
+                    <div id="step-ind-1" class="font-semibold text-indigo-400">1. Կառուցվածք</div>
+                    <div id="step-ind-2" class="text-slate-500">2. Վերնագրեր</div>
+                    <div id="step-ind-3" class="text-slate-500">3. Պարբերություն</div>
+                    <div id="step-ind-4" class="text-slate-500">4. Նկար</div>
+                    <div id="step-ind-5" class="text-slate-500">5. Հղում</div>
+                </div>
+            </div>
+
+            <!-- Main Workspace Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left Column: Theory, Task & Interactive Code Area (7 cols) -->
+                <div class="lg:col-span-7 flex flex-col gap-5">
+                    
+                    <!-- Theory & Instructions Card -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <h2 id="level-title" class="text-xl sm:text-2xl font-bold text-white">Փուլի վերնագիր</h2>
+                            <button id="toggle-hint-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition cursor-pointer">
+                                💡 Հուշում
+                            </button>
+                        </div>
+
+                        <!-- Theory Box -->
+                        <div id="level-theory" class="bg-indigo-950/40 border border-indigo-500/20 rounded-xl p-4 text-sm text-slate-300 leading-relaxed mb-4">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <!-- Hint Box (Hidden by default) -->
+                        <div id="level-hint" class="hidden bg-amber-950/40 border border-amber-500/30 rounded-xl p-3.5 text-xs sm:text-sm text-amber-200 mb-4">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <!-- Task Requirement Box -->
+                        <div class="bg-slate-950/80 border-l-4 border-cyan-400 rounded-r-xl p-4">
+                            <div class="text-xs font-bold uppercase text-cyan-400 mb-1">🎯 Առաջադրանք</div>
+                            <p id="level-task" class="text-sm sm:text-base text-white font-medium">
+                                <!-- Injected by JS -->
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Editor / Builder Card -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex-grow flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="ml-2 text-xs font-semibold text-slate-400 code-font">index.html</span>
+                            </div>
+                            <button id="reset-code-btn" type="button" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+                                Վերականգնել սկզբնականը
+                            </button>
+                        </div>
+
+                        <!-- LEVEL 1 SPECIAL: Tag Ordering / Builder UI -->
+                        <div id="level1-builder" class="hidden space-y-4">
+                            <p class="text-xs text-slate-400">Սեղմի՛ր ներքևի տեգերի վրա ճիշտ հերթականությամբ՝ HTML փաստաթղթի կմախքը հավաքելու համար (կամ սեղմիր հավաքված տեգի վրա՝ հեռացնելու համար).</p>
+                            
+                            <!-- Assembled Slots -->
+                            <div id="l1-assembled" class="min-h-[190px] bg-slate-950 border border-slate-700 rounded-xl p-3 space-y-1.5 code-font text-sm">
+                                <div class="text-slate-600 text-xs italic py-2 text-center">Ընտրիր տեգերը ներքևից...</div>
+                            </div>
+
+                            <!-- Available Tag Chips -->
+                            <div id="l1-pool" class="flex flex-wrap gap-2 pt-1">
+                                <!-- Buttons injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- LEVELS 2-5: Code Editor + Quick Tag Buttons -->
+                        <div id="code-editor-wrapper" class="flex flex-col flex-grow">
+                            <!-- Quick insert toolbar -->
+                            <div id="quick-tags" class="flex flex-wrap gap-1.5 mb-2.5">
+                                <!-- Injected by JS per level -->
+                            </div>
+                            <textarea id="html-editor" rows="9" spellcheck="false"
+                                class="w-full flex-grow bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl p-4 text-sm sm:text-base text-emerald-300 code-font leading-relaxed focus:outline-none resize-y"
+                                placeholder="Գրիր քո HTML կոդը այստեղ..."></textarea>
+                        </div>
+
+                        <!-- Feedback Message Box -->
+                        <div id="feedback-box" class="hidden mt-4 p-4 rounded-xl border text-sm leading-relaxed">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                            <button id="check-btn" type="button"
+                                class="flex-grow sm:flex-grow-0 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition cursor-pointer">
+                                ✔️ Ստուգել կոդը
+                            </button>
+
+                            <button id="next-level-btn" type="button"
+                                class="hidden flex-grow sm:flex-grow-0 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/30 transition cursor-pointer">
+                                Անցնել հաջորդ փուլ ➡️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Browser Preview (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl flex-grow flex flex-col min-h-[380px]">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base">🌐</span>
+                                <h3 class="text-sm font-bold text-slate-200">Կենդանի նախադիտում (Live Preview)</h3>
+                            </div>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                Իրական ժամանակ
+                            </span>
+                        </div>
+
+                        <!-- Simulated Browser Chrome -->
+                        <div class="bg-slate-800 rounded-t-xl px-3 py-2 flex items-center gap-2 border-b border-slate-700">
+                            <div class="flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                            </div>
+                            <div class="flex-grow bg-slate-900 rounded-md px-3 py-1 text-xs text-slate-400 truncate flex items-center justify-between">
+                                <span id="preview-tab-title">Իմ առաջին վեբ էջը</span>
+                                <span class="text-[10px] text-slate-500">localhost:8080</span>
+                            </div>
+                        </div>
+
+                        <!-- White Browser Viewport -->
+                        <div class="bg-white text-slate-900 rounded-b-xl flex-grow overflow-hidden relative border border-slate-700">
+                            <iframe id="live-preview-frame" title="HTML նախադիտում" class="w-full h-full min-h-[310px] border-0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: CERTIFICATE & COMPLETION ==================== -->
+        <section id="certificate-screen" class="hidden max-w-4xl mx-auto w-full animate-fade-in">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-bold mb-3">
+                    🎉 Շնորհավորում ենք՝ բոլոր 5 փուլերը հաղթահարված են
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-2">Քո Հավաստագիրը պատրաստ է</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Կարող ես ներբեռնել հավաստագիրը բարձր որակի PNG նկարի տեսքով կամ տպել այն։</p>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6">
+                <button id="download-cert-btn" type="button"
+                    class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/30 flex items-center gap-2 transition transform active:scale-95 cursor-pointer">
+                    <span>⬇️</span> Ներբեռնել հավաստագիրը (PNG)
+                </button>
+                <button id="print-cert-btn" type="button"
+                    class="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm sm:text-base border border-slate-700 flex items-center gap-2 transition cursor-pointer">
+                    <span>🖨️</span> Տպել
+                </button>
+                <button id="restart-game-btn" type="button"
+                    class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-medium text-sm border border-slate-800 transition cursor-pointer">
+                    🔄 Սկսել նորից
+                </button>
+            </div>
+
+            <!-- Certificate Visual Preview Container (Rendered via High-Res Canvas) -->
+            <div id="certificate-print-area" class="bg-slate-900 p-2 sm:p-4 rounded-2xl border border-slate-700 shadow-2xl">
+                <canvas id="certificate-canvas" width="1400" height="990" class="w-full h-auto rounded-xl shadow-inner bg-white block"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-slate-800/80 py-4 text-center text-xs text-slate-500 mt-8">
+        HTML Քվեստ • 9-րդ դասարանի ինֆորմատիկայի ինտերակտիվ ուսումնական խաղ
+    </footer>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /**
+         * Հավելվածի հիմնական վիճակը (State)
+         */
+        const gameState = {
+            studentName: '',
+            studentClass: '9-րդ դասարան',
+            currentLevel: 0, // 0-indexed (0 to 4)
+            score: 0,
+            levelCompleted: [false, false, false, false, false],
+            attemptsPerLevel: [0, 0, 0, 0, 0],
+            l1SelectedTags: []
+        };
+
+        /**
+         * Փուլ 1-ի տեգերի ցանկը (ճիշտ հերթականությամբ)
+         */
+        const level1CorrectSequence = [
+            { id: 'doctype', code: '<!DOCTYPE html>', desc: 'Փաստաթղթի տիպը (HTML5)' },
+            { id: 'html_open', code: '<html>', desc: 'HTML փաստաթղթի սկիզբ' },
+            { id: 'head_open', code: '<head>', desc: 'Ծառայողական բաժնի սկիզբ' },
+            { id: 'title', code: '  <title>Իմ առաջին էջը</title>', desc: 'Էջի վերնագիրը բրաուզերում' },
+            { id: 'head_close', code: '</head>', desc: 'Ծառայողական բաժնի փակում' },
+            { id: 'body_open', code: '<body>', desc: 'Տեսանելի բովանդակության սկիզբ' },
+            { id: 'content', code: '  Բարև, աշխա՛րհ։', desc: 'Էջի տեքստը' },
+            { id: 'body_close', code: '</body>', desc: 'Տեսանելի բովանդակության փակում' },
+            { id: 'html_close', code: '</html>', desc: 'HTML փաստաթղթի ավարտ' }
+        ];
+
+        /**
+         * 5 Փուլերի տվյալները, տեսությունը և ստուգման տրամաբանությունը
+         */
+        const levelsData = [
+            {
+                id: 1,
+                title: 'Փուլ 1. HTML փաստաթղթի կառուցվածքը',
+                theory: `Յուրաքանչյուր HTML էջ ունի հստակ կմախք։ Այն սկսվում է <code class="text-amber-300">&lt;!DOCTYPE html&gt;</code> հայտարարությամբ, որին հաջորդում է արմատային <code class="text-amber-300">&lt;html&gt;</code> տեգը։ Ներսում կա երկու հիմնական բաժին՝ <code class="text-cyan-300">&lt;head&gt;</code> (որտեղ գրվում է էջի վերնագիրը՝ <code class="text-cyan-300">&lt;title&gt;</code>) և <code class="text-emerald-300">&lt;body&gt;</code> (որտեղ տեղադրվում է էկրանին երևացող ողջ բովանդակությունը)։`,
+                hint: 'Հիշի՛ր հերթականությունը. նախ <!DOCTYPE html>, հետո բացվում է <html>, ներսում նախ <head> և <title>...</title>, փակվում է </head>, հետո բացվում է <body>, փակվում </body> և վերջում՝ </html>։',
+                task: 'Դասավորի՛ր բոլոր 9 տարրերը ճիշտ հերթականությամբ՝ հավաքելով HTML փաստաթղթի ամբողջական կառուցվածքը։',
+                type: 'builder',
+                initialCode: '',
+                quickTags: [],
+                validate: () => {
+                    if (gameState.l1SelectedTags.length !== level1CorrectSequence.length) {
+                        return {
+                            ok: false,
+                            msg: `Դու ընտրել ես ${gameState.l1SelectedTags.length} տարր՝ անհրաժեշտ ${level1CorrectSequence.length}-ից։ Ավելացրո՛ւ բոլոր տեգերը։`
+                        };
+                    }
+                    for (let i = 0; i < level1CorrectSequence.length; i++) {
+                        if (gameState.l1SelectedTags[i].id !== level1CorrectSequence[i].id) {
+                            return {
+                                ok: false,
+                                msg: `Սխալ կա ${i + 1}-րդ տողում (<code class="underline">${escapeHtml(gameState.l1SelectedTags[i].code)}</code>)։ Ստուգի՛ր բացվող և փակվող տեգերի հերթականությունը։`
+                            };
+                        }
+                    }
+                    return {
+                        ok: true,
+                        msg: 'Գերազա՛նց է։ Դու ճիշտ հավաքեցիր HTML5 փաստաթղթի հիմնական կառուցվածքը։'
+                    };
+                }
+            },
+            {
+                id: 2,
+                title: 'Փուլ 2. Վերնագրեր (<h1> - <h6>)',
+                theory: `HTML-ում վերնագրերը ստեղծվում են <code class="text-amber-300">&lt;h1&gt;</code>-ից մինչև <code class="text-amber-300">&lt;h6&gt;</code> տեգերով։ <code class="text-cyan-300">&lt;h1&gt;</code>-ը ամենամեծ և ամենակարևոր գլխավոր վերնագիրն է, իսկ <code class="text-cyan-300">&lt;h6&gt;</code>-ը՝ ամենափոքր ենթավերնագիրը։`,
+                hint: 'Ամենամեծ վերնագիրը պետք է լինի <h1>...</h1> տեգերի մեջ, իսկ ամենափոքրը՝ <h6>...</h6> տեգերի մեջ։ Մի՛ մոռացիր փակող / նշանը։',
+                task: 'Ուղղի՛ր կոդը այնպես, որ «Հայաստանի բնությունը» լինի ամենամեծ վերնագիրը (h1), իսկ «9-րդ դասարանի նախագիծ»-ը՝ ամենափոքր վերնագիրը (h6)։',
+                type: 'editor',
+                initialCode: `<!-- Ուղղիր վերնագրերի տեգերը -->\n<h3>Հայաստանի բնությունը</h3>\n<h4>9-րդ դասարանի նախագիծ</h4>`,
+                quickTags: ['<h1></h1>', '<h2></h2>', '<h6></h6>'],
+                validate: (code) => {
+                    const doc = parseHtml(code);
+                    const h1 = doc.querySelector('h1');
+                    const h6 = doc.querySelector('h6');
+                    if (!h1) {
+                        return { ok: false, msg: 'Կոդում չի գտնվել <h1> ամենամեծ վերնագրի տեգը։' };
+                    }
+                    if (!h1.textContent.includes('Հայաստանի բնությունը')) {
+                        return { ok: false, msg: '<h1> տեգի ներսում պետք է գրված լինի «Հայաստանի բնությունը»։' };
+                    }
+                    if (!h6) {
+                        return { ok: false, msg: 'Կոդում չի գտնվել <h6> ամենափոքր վերնագրի տեգը։' };
+                    }
+                    if (!h6.textContent.includes('9-րդ դասարանի նախագիծ')) {
+                        return { ok: false, msg: '<h6> տեգի ներսում պետք է գրված լինի «9-րդ դասարանի նախագիծ»։' };
+                    }
+                    return {
+                        ok: true,
+                        msg: 'Ճի՛շտ է։ <h1>-ը ամենամեծ վերնագիրն է, իսկ <h6>-ը՝ ամենափոքրը։'
+                    };
+                }
+            },
+            {
+                id: 3,
+                title: 'Փուլ 3. Պարբերություն (<p>)',
+                theory: `Տեքստային պարբերությունները վեբ էջում առանձնացվում են <code class="text-amber-300">&lt;p&gt;...&lt;/p&gt;</code> զույգ տեգի միջոցով։ Բրաուզերը ավտոմատ կերպով դատարկ տարածություն է թողնում պարբերությունների միջև՝ տեքստը ընթեռնելի դարձնելու համար։`,
+                hint: 'Ավելացրու նոր տող և գրիր՝ <p>Ես սովորում եմ վեբ ծրագրավորում։</p>',
+                task: 'Գլխավոր վերնագրի տակ ավելացրո՛ւ երկու պարբերություն (<p> տեգով). առաջինում գրիր քո մասին որևէ նախադասություն, իսկ երկրորդում՝ «Ես սովորում եմ HTML»։',
+                type: 'editor',
+                initialCode: `<h1>Իմ անձնական էջը</h1>\n<!-- Ավելացրու երկու պարբերություն այստեղ -->\n`,
+                quickTags: ['<p></p>', '<br>'],
+                validate: (code) => {
+                    const doc = parseHtml(code);
+                    const paragraphs = doc.querySelectorAll('p');
+                    if (paragraphs.length < 2) {
+                        return {
+                            ok: false,
+                            msg: `Գտնվել է ${paragraphs.length} պարբերություն։ Անհրաժեշտ է օգտագործել առնվազն երկու <p>...</p> տեգ։`
+                        };
+                    }
+                    const p1Text = paragraphs[0].textContent.trim();
+                    const p2Text = paragraphs[1].textContent.trim();
+                    if (p1Text.length < 3 || p2Text.length < 3) {
+                        return {
+                            ok: false,
+                            msg: 'Պարբերությունների ներսում գրիր իմաստալից տեքստ (մի թող դատարկ)։'
+                        };
+                    }
+                    const allText = Array.from(paragraphs).map(p => p.textContent).join(' ');
+                    if (!allText.toLowerCase().includes('html')) {
+                        return {
+                            ok: false,
+                            msg: 'Երկրորդ պարբերությունում անպայման ներառիր «Ես սովորում եմ HTML» արտահայտությունը։'
+                        };
+                    }
+                    return {
+                        ok: true,
+                        msg: 'Հրաշալի՛ է։ Երկու պարբերություններն էլ ճիշտ են ձևավորված <p> տեգով։'
+                    };
+                }
+            },
+            {
+                id: 4,
+                title: 'Փուլ 4. Նկարի տեղադրում (<img>, src, alt)',
+                theory: `Վեբ էջում նկար տեղադրելու համար օգտագործվում է միայնակ <code class="text-amber-300">&lt;img&gt;</code> տեգը։ Այն պարտադիր ունի երկու կարևոր ատրիբուտ՝ <code class="text-cyan-300">src</code> (նկարի հասցեն) և <code class="text-emerald-300">alt</code> (այլընտրանքային տեքստ, որը նկարագրում է պատկերը)։`,
+                hint: 'Օրինակ՝ <img src="https://placehold.co/400x220/4f46e5/ffffff?text=Armenia" alt="Հայաստանի լեռները">',
+                task: 'Տեղադրի՛ր նկար <img> տեգով՝ օգտագործելով տրված նկարի հասցեն (src) և ավելացնելով նկարագրող alt ատրիբուտ (օրինակ՝ alt="Տիեզերք")։',
+                type: 'editor',
+                initialCode: `<h2>Տիեզերքի հետազոտություն</h2>\n<!-- Օգտագործիր այս հասցեն src-ի համար՝ https://placehold.co/420x200/1e1b4b/38bdf8?text=Space+Explorer -->\n<img >`,
+                quickTags: ['src="https://placehold.co/420x200/1e1b4b/38bdf8?text=Space+Explorer"', 'alt="Տիեզերք"'],
+                validate: (code) => {
+                    const doc = parseHtml(code);
+                    const img = doc.querySelector('img');
+                    if (!img) {
+                        return { ok: false, msg: 'Կոդում չի գտնվել <img> տեգը։' };
+                    }
+                    const src = img.getAttribute('src');
+                    const alt = img.getAttribute('alt');
+                    if (!src || src.trim().length < 5) {
+                        return { ok: false, msg: '<img> տեգին պակասում է src="..." ատրիբուտը՝ նկարի հասցեով։' };
+                    }
+                    if (!alt || alt.trim().length < 2) {
+                        return { ok: false, msg: 'Մի՛ մոռացիր ավելացնել alt="..." ատրիբուտը՝ նկարի նկարագրությամբ։' };
+                    }
+                    return {
+                        ok: true,
+                        msg: 'Կեցցե՛ս։ Նկարը հաջողությամբ տեղադրվեց src և alt ատրիբուտներով։'
+                    };
+                }
+            },
+            {
+                id: 5,
+                title: 'Փուլ 5. Հղման ստեղծում (<a>, href)',
+                theory: `Մեկ էջից մյուսը կամ այլ կայք անցնելու համար կիրառվում է <code class="text-amber-300">&lt;a&gt;...&lt;/a&gt;</code> (anchor) տեգը։ Հասցեն նշվում է <code class="text-cyan-300">href</code> ատրիբուտի միջոցով, իսկ բացվող և փակվող տեգերի միջև գրվում է սեղմվող տեքստը։`,
+                hint: 'Օրինակ՝ <a href="https://hy.wikipedia.org" target="_blank">Բացել Վիքիպեդիան</a>',
+                task: 'Ստեղծի՛ր հղում <a> տեգով, որը տանում է դեպի https://hy.wikipedia.org հասցեն (href) և ունի «Այցելել Հայերեն Վիքիպեդիա» տեքստը։',
+                type: 'editor',
+                initialCode: `<h2>Օգտակար հղումներ</h2>\n<p>Սեղմիր ներքևի հղման վրա՝ գիտելիքներդ խորացնելու համար.</p>\n<!-- Գրիր <a> տեգը այստեղ -->\n`,
+                quickTags: ['<a href="https://hy.wikipedia.org" target="_blank">Այցելել Հայերեն Վիքիպեդիա</a>'],
+                validate: (code) => {
+                    const doc = parseHtml(code);
+                    const link = doc.querySelector('a');
+                    if (!link) {
+                        return { ok: false, msg: 'Կոդում չի գտնվել <a>...</a> հղման տեգը։' };
+                    }
+                    const href = link.getAttribute('href');
+                    if (!href || !href.includes('wikipedia.org')) {
+                        return { ok: false, msg: 'Ստուգի՛ր href ատրիբուտը. այն պետք է պարունակի https://hy.wikipedia.org հասցեն։' };
+                    }
+                    if (link.textContent.trim().length < 3) {
+                        return { ok: false, msg: '<a> և </a> տեգերի միջև գրիր հղման տեքստը (օրինակ՝ «Այցելել Հայերեն Վիքիպեդիա»)։' };
+                    }
+                    return {
+                        ok: true,
+                        msg: 'Շնորհավորո՜ւմ ենք։ Դու հաջողությամբ ստեղծեցիր հղումը և ավարտեցիր բոլոր 5 փուլերը։'
+                    };
+                }
+            }
+        ];
+
+        /**
+         * DOM տարրերի հղումներ
+         */
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const certificateScreen = document.getElementById('certificate-screen');
+        const startForm = document.getElementById('start-form');
+        const hudBar = document.getElementById('hud-bar');
+        const hudName = document.getElementById('hud-name');
+        const hudClass = document.getElementById('hud-class');
+        const hudScore = document.getElementById('hud-score');
+
+        const stageBadge = document.getElementById('stage-badge');
+        const progressBar = document.getElementById('progress-bar');
+        const levelTitle = document.getElementById('level-title');
+        const levelTheory = document.getElementById('level-theory');
+        const levelHint = document.getElementById('level-hint');
+        const levelTask = document.getElementById('level-task');
+        const toggleHintBtn = document.getElementById('toggle-hint-btn');
+        const resetCodeBtn = document.getElementById('reset-code-btn');
+
+        const level1Builder = document.getElementById('level1-builder');
+        const l1Assembled = document.getElementById('l1-assembled');
+        const l1Pool = document.getElementById('l1-pool');
+
+        const codeEditorWrapper = document.getElementById('code-editor-wrapper');
+        const quickTagsContainer = document.getElementById('quick-tags');
+        const htmlEditor = document.getElementById('html-editor');
+        const livePreviewFrame = document.getElementById('live-preview-frame');
+        const previewTabTitle = document.getElementById('preview-tab-title');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const checkBtn = document.getElementById('check-btn');
+        const nextLevelBtn = document.getElementById('next-level-btn');
+
+        /**
+         * Օգնող ֆունկցիաներ
+         */
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function parseHtml(htmlString) {
+            const parser = new DOMParser();
+            return parser.parseFromString(htmlString, 'text/html');
+        }
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /**
+         * Կենդանի նախադիտման (Live Preview) թարմացում
+         */
+        function updateLivePreview(rawCode) {
+            const doc = parseHtml(rawCode);
+            const titleEl = doc.querySelector('title');
+            if (titleEl && titleEl.textContent.trim()) {
+                previewTabTitle.textContent = titleEl.textContent.trim();
+            } else {
+                previewTabTitle.textContent = 'Իմ վեբ էջը';
+            }
+
+            // Ավելացնում ենք պարզ, ընթեռնելի բազային ոճ բրաուզերի ներսում
+            const styledHtml = `
+                <!DOCTYPE html>
+                <html lang="hy">
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body {
+                            font-family: 'Noto Sans Armenian', Arial, sans-serif;
+                            padding: 16px;
+                            color: #1e293b;
+                            line-height: 1.6;
+                            margin: 0;
+                        }
+                        img {
+                            max-width: 100%;
+                            height: auto;
+                            border-radius: 8px;
+                            display: block;
+                            margin-top: 8px;
+                            border: 1px solid #cbd5e1;
+                        }
+                        a {
+                            color: #4f46e5;
+                            font-weight: 600;
+                            text-decoration: underline;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${rawCode}
+                </body>
+                </html>
+            `;
+            livePreviewFrame.srcdoc = styledHtml;
+        }
+
+        /**
+         * Փուլ 1-ի ինտերակտիվ հավաքիչի ռենդերինգ
+         */
+        function renderLevel1Builder() {
+            // Հավաքված տեգեր
+            if (gameState.l1SelectedTags.length === 0) {
+                l1Assembled.innerHTML = `<div class="text-slate-600 text-xs italic py-8 text-center">Սեղմի՛ր ներքևի կոճակներին՝ ճիշտ հերթականությամբ հավաքելու համար...</div>`;
+            } else {
+                l1Assembled.innerHTML = '';
+                gameState.l1SelectedTags.forEach((item, index) => {
+                    const row = document.createElement('button');
+                    row.type = 'button';
+                    row.className = 'w-full text-left px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-950/50 border border-slate-800 hover:border-rose-500/40 flex items-center justify-between group transition cursor-pointer';
+                    row.innerHTML = `
+                        <span class="text-emerald-300"><span class="text-slate-500 mr-2">${index + 1}.</span>${escapeHtml(item.code)}</span>
+                        <span class="text-xs text-rose-400 opacity-0 group-hover:opacity-100">✕ հեռացնել</span>
+                    `;
+                    row.onclick = () => {
+                        gameState.l1SelectedTags.splice(index, 1);
+                        renderLevel1Builder();
+                        updateLivePreview(gameState.l1SelectedTags.map(t => t.code).join('\n'));
+                    };
+                    l1Assembled.appendChild(row);
+                });
+            }
+
+            // Առկա չօգտագործված տեգեր
+            const selectedIds = new Set(gameState.l1SelectedTags.map(t => t.id));
+            const remaining = l1ShuffledPool.filter(item => !selectedIds.has(item.id));
+
+            l1Pool.innerHTML = '';
+            remaining.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-3 py-2 rounded-xl bg-indigo-950/70 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/30 code-font text-xs sm:text-sm transition cursor-pointer shadow-sm';
+                btn.textContent = item.code.trim();
+                btn.title = item.desc;
+                btn.onclick = () => {
+                    gameState.l1SelectedTags.push(item);
+                    renderLevel1Builder();
+                    updateLivePreview(gameState.l1SelectedTags.map(t => t.code).join('\n'));
+                };
+                l1Pool.appendChild(btn);
+            });
+        }
+
+        let l1ShuffledPool = [];
+
+        /**
+         * Կոնկրետ փուլի բեռնում
+         */
+        function loadLevel(index) {
+            gameState.currentLevel = index;
+            const lvl = levelsData[index];
+
+            // UI վերնագրեր և պրոգրես
+            stageBadge.textContent = `Փուլ ${lvl.id} / ${levelsData.length}`;
+            progressBar.style.width = `${((index + 1) / levelsData.length) * 100}%`;
+            levelTitle.textContent = lvl.title;
+            levelTheory.innerHTML = lvl.theory;
+            levelHint.textContent = lvl.hint;
+            levelHint.classList.add('hidden');
+            levelTask.textContent = lvl.task;
+
+            // Stepper indicators
+            for (let i = 1; i <= 5; i++) {
+                const ind = document.getElementById(`step-ind-${i}`);
+                if (i - 1 < index) {
+                    ind.className = 'font-semibold text-emerald-400';
+                } else if (i - 1 === index) {
+                    ind.className = 'font-bold text-indigo-400 underline decoration-2 underline-offset-4';
+                } else {
+                    ind.className = 'text-slate-500';
+                }
+            }
+
+            // Feedback & Next button reset
+            feedbackBox.classList.add('hidden');
+            nextLevelBtn.classList.add('hidden');
+            nextLevelBtn.textContent = index === levelsData.length - 1 ? 'Ստանալ Հավաստագիրը 🏆' : 'Անցնել հաջորդ փուլ ➡️';
+
+            if (lvl.type === 'builder') {
+                level1Builder.classList.remove('hidden');
+                codeEditorWrapper.classList.add('hidden');
+                gameState.l1SelectedTags = [];
+                l1ShuffledPool = shuffleArray(level1CorrectSequence);
+                renderLevel1Builder();
+                updateLivePreview('');
+            } else {
+                level1Builder.classList.add('hidden');
+                codeEditorWrapper.classList.remove('hidden');
+                htmlEditor.value = lvl.initialCode;
+                
+                // Quick tags
+                quickTagsContainer.innerHTML = '<span class="text-xs text-slate-500 self-center mr-1">Արագ ներդրում՝</span>';
+                lvl.quickTags.forEach(tagText => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 code-font text-xs transition cursor-pointer';
+                    chip.textContent = tagText.length > 36 ? tagText.slice(0, 34) + '...' : tagText;
+                    chip.onclick = () => {
+                        insertAtCursor(htmlEditor, tagText);
+                        updateLivePreview(htmlEditor.value);
+                    };
+                    quickTagsContainer.appendChild(chip);
+                });
+
+                updateLivePreview(htmlEditor.value);
+            }
+        }
+
+        function insertAtCursor(textarea, text) {
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const before = textarea.value.substring(0, start);
+            const after = textarea.value.substring(end, textarea.value.length);
+            textarea.value = before + text + after;
+            textarea.selectionStart = textarea.selectionEnd = start + text.length;
+            textarea.focus();
+        }
+
+        /**
+         * Կոդի ստուգման իրադարձություն
+         */
+        checkBtn.addEventListener('click', () => {
+            const idx = gameState.currentLevel;
+            const lvl = levelsData[idx];
+            gameState.attemptsPerLevel[idx]++;
+
+            const result = lvl.validate(htmlEditor.value);
+            feedbackBox.classList.remove('hidden', 'bg-emerald-950/50', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-950/50', 'border-rose-500/40', 'text-rose-200');
+
+            if (result.ok) {
+                feedbackBox.classList.add('bg-emerald-950/50', 'border-emerald-500/40', 'text-emerald-200');
+                feedbackBox.innerHTML = `<strong>✅ Հրաշալի է:</strong> ${result.msg}`;
+
+                if (!gameState.levelCompleted[idx]) {
+                    gameState.levelCompleted[idx] = true;
+                    // Առաջին փորձից՝ 20 միավոր, հաջորդներից՝ 15 միավոր
+                    const earned = gameState.attemptsPerLevel[idx] === 1 ? 20 : 15;
+                    gameState.score += earned;
+                    hudScore.textContent = gameState.score;
+                }
+
+                nextLevelBtn.classList.remove('hidden');
+            } else {
+                feedbackBox.classList.add('bg-rose-950/50', 'border-rose-500/40', 'text-rose-200');
+                feedbackBox.innerHTML = `<strong>❌ Ուշադրություն:</strong> ${result.msg}`;
+            }
+        });
+
+        /**
+         * Հաջորդ փուլ կամ Հավաստագրի էկրան
+         */
+        nextLevelBtn.addEventListener('click', () => {
+            if (gameState.currentLevel < levelsData.length - 1) {
+                loadLevel(gameState.currentLevel + 1);
+            } else {
+                showCertificateScreen();
+            }
+        });
+
+        /**
+         * Հուշման և վերականգնման կոճակներ
+         */
+        toggleHintBtn.addEventListener('click', () => {
+            levelHint.classList.toggle('hidden');
+        });
+
+        resetCodeBtn.addEventListener('click', () => {
+            loadLevel(gameState.currentLevel);
+        });
+
+        htmlEditor.addEventListener('input', () => {
+            updateLivePreview(htmlEditor.value);
+        });
+
+        /**
+         * Խաղի մեկնարկի ձևաթուղթ
+         */
+        startForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('student-name').value.trim();
+            const classVal = document.getElementById('student-class').value.trim();
+            const errEl = document.getElementById('form-error');
+
+            if (!nameVal || !classVal) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            gameState.studentName = nameVal;
+            gameState.studentClass = classVal;
+            gameState.score = 0;
+            gameState.levelCompleted = [false, false, false, false, false];
+            gameState.attemptsPerLevel = [0, 0, 0, 0, 0];
+
+            hudName.textContent = gameState.studentName;
+            hudClass.textContent = gameState.studentClass;
+            hudScore.textContent = '0';
+
+            welcomeScreen.classList.add('hidden');
+            hudBar.classList.remove('hidden');
+            gameScreen.classList.remove('hidden');
+
+            loadLevel(0);
+        });
+
+        /**
+         * Հավաստագրի գեներացում HTML5 Canvas-ի վրա (բարձր որակի PNG ներբեռնման համար)
+         */
+        function drawCertificateCanvas() {
+            const canvas = document.getElementById('certificate-canvas');
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;  // 1400
+            const H = canvas.height; // 990
+
+            // 1. Ֆոն (Նուրբ բաց կրեմագույն-սպիտակ գրադիենտ)
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#ffffff');
+            bgGrad.addColorStop(0.5, '#f8fafc');
+            bgGrad.addColorStop(1, '#eef2ff');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Դեկորատիվ անկյունային երկրաչափական տարրեր
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.06)';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(380, 0);
+            ctx.lineTo(0, 380);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(14, 165, 233, 0.06)';
+            ctx.beginPath();
+            ctx.moveTo(W, H);
+            ctx.lineTo(W - 380, H);
+            ctx.lineTo(W, H - 380);
+            ctx.closePath();
+            ctx.fill();
+
+            // 3. Արտաքին շքեղ շրջանակ (Ոսկեգույն և ինդիգո)
+            ctx.strokeStyle = '#312e81';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(36, 36, W - 72, H - 72);
+
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(52, 52, W - 104, H - 104);
+
+            // Անկյունային զարդանախշեր
+            const corners = [
+                [52, 52], [W - 52, 52], [52, H - 52], [W - 52, H - 52]
+            ];
+            ctx.fillStyle = '#d97706';
+            corners.forEach(([cx, cy]) => {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 4. Վերին կրծքանշան (Badge)
+            ctx.fillStyle = '#312e81';
+            ctx.beginPath();
+            ctx.roundRect(W / 2 - 190, 95, 380, 44, 22);
+            ctx.fill();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 19px "Noto Sans Armenian", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('</>  ԻՆՖՈՐՄԱՏԻԿԱ • ՎԵԲ ԾՐԱԳՐԱՎՈՐՈՒՄ', W / 2, 124);
+
+            // 5. Գլխավոր վերնագիր՝ ՀԱՎԱՍՏԱԳԻՐ
+            ctx.fillStyle = '#1e1b4b';
+            ctx.font = '800 66px "Noto Sans Armenian", sans-serif';
+            ctx.fillText('Հ Ա Վ Ա Ս Տ Ա Գ Ի Ր', W / 2, 225);
+
+            // Ենթավերնագիր
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 22px "Noto Sans Armenian", sans-serif';
+            ctx.fillText('Սույն հավաստագիրը շնորհվում է', W / 2, 285);
+
+            // 6. Աշակերտի Անուն Ազգանուն
+            ctx.fillStyle = '#4338ca';
+            ctx.font = '800 52px "Noto Sans Armenian", sans-serif';
+            ctx.fillText(gameState.studentName, W / 2, 365);
+
+            // Գիծ անվան տակ
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - 340, 388);
+            ctx.lineTo(W / 2 + 340, 388);
+            ctx.stroke();
+
+            // Դասարան
+            ctx.fillStyle = '#334155';
+            ctx.font = '700 25px "Noto Sans Armenian", sans-serif';
+            ctx.fillText(`(${gameState.studentClass})`, W / 2, 430);
+
+            // 7. Հիմնական տեքստ
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '500 24px "Noto Sans Armenian", sans-serif';
+            ctx.fillText('«HTML Հիմունքներ» ինտերակտիվ կրթական խաղի բոլոր 5 փուլերը', W / 2, 505);
+            ctx.fillText('հաջողությամբ հաղթահարելու և գործնական առաջադրանքները գերազանց կատարելու համար։', W / 2, 545);
+
+            // 8. Յուրացված թեմաների պիտակներ
+            const topics = ['HTML Կառուցվածք', 'Վերնագրեր (h1-h6)', 'Պարբերություն (<p>)', 'Նկարներ (<img>)', 'Հղումներ (<a>)'];
+            const pillW = 215;
+            const gap = 16;
+            const totalW = topics.length * pillW + (topics.length - 1) * gap;
+            let startX = (W - totalW) / 2;
+
+            topics.forEach((topic) => {
+                ctx.fillStyle = '#e0e7ff';
+                ctx.beginPath();
+                ctx.roundRect(startX, 595, pillW, 40, 12);
+                ctx.fill();
+
+                ctx.fillStyle = '#3730a3';
+                ctx.font = '600 16px "Noto Sans Armenian", sans-serif';
+                ctx.fillText('✓ ' + topic, startX + pillW / 2, 621);
+                startX += pillW + gap;
+            });
+
+            // 9. Ներքևի բաժին՝ Ամսաթիվ, Կնիք, Միավորներ
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('hy-AM', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Ձախ կողմ՝ Ամսաթիվ
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '700 21px "Noto Sans Armenian", sans-serif';
+            ctx.fillText(dateStr, 310, 815);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.moveTo(170, 830);
+            ctx.lineTo(450, 830);
+            ctx.stroke();
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 17px "Noto Sans Armenian", sans-serif';
+            ctx.fillText('Տրման ամսաթիվ', 310, 860);
+
+            // Կենտրոն՝ Ոսկեգույն կնիք (Medal Seal)
+            const sealX = W / 2;
+            const sealY = 815;
+            const sealGrad = ctx.createRadialGradient(sealX, sealY, 10, sealX, sealY, 68);
+            sealGrad.addColorStop(0, '#fde68a');
+            sealGrad.addColorStop(0.7, '#f59e0b');
+            sealGrad.addColorStop(1, '#b45309');
+
+            ctx.fillStyle = sealGrad;
+            ctx.beginPath();
+            ctx.arc(sealX, sealY, 65, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(sealX, sealY, 54, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#451a03';
+            ctx.font = '800 18px "Noto Sans Armenian", sans-serif';
+            ctx.fillText('HTML5', sealX, sealY - 4);
+            ctx.font = '700 13px "Noto Sans Armenian", sans-serif';
+            ctx.fillText('ՀԱՍՏԱՏՎԱԾ Է', sealX, sealY + 18);
+
+            // Աջ կողմ՝ Միավորներ
+            ctx.fillStyle = '#059669';
+            ctx.font = '800 28px "Noto Sans Armenian", sans-serif';
+            ctx.fillText(`${gameState.score} / 100 միավոր`, W - 310, 815);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.moveTo(W - 450, 830);
+            ctx.lineTo(W - 170, 830);
+            ctx.stroke();
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 17px "Noto Sans Armenian", sans-serif';
+            ctx.fillText('Արդյունք / Գնահատական', W - 310, 860);
+        }
+
+        function showCertificateScreen() {
+            gameScreen.classList.add('hidden');
+            certificateScreen.classList.remove('hidden');
+            drawCertificateCanvas();
+        }
+
+        /**
+         * Հավաստագրի ներբեռնում PNG ձևաչափով
+         */
+        document.getElementById('download-cert-btn').addEventListener('click', () => {
+            const canvas = document.getElementById('certificate-canvas');
+            const link = document.createElement('a');
+            const safeName = gameState.studentName.replace(/\s+/g, '_');
+            link.download = `HTML_Havastagir_${safeName}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        /**
+         * Հավաստագրի տպում
+         */
+        document.getElementById('print-cert-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        /**
+         * Խաղը նորից սկսել
+         */
+        document.getElementById('restart-game-btn').addEventListener('click', () => {
+            certificateScreen.classList.add('hidden');
+            hudBar.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
